@@ -3,10 +3,16 @@
 import hashlib
 import json
 import sqlite3
+import argparse
 from app.config import ROOT
 from app.database import Store, now
 
-folder = ROOT / "output/evidence/v2-real"
+parser = argparse.ArgumentParser()
+parser.add_argument("--revision", default="v2-real")
+args = parser.parse_args()
+if not args.revision.replace("-", "").isalnum():
+    parser.error("Revision must contain only letters, digits and hyphens")
+folder = ROOT / "output/evidence" / args.revision
 runtime = folder / "runtime"
 if runtime.exists():
     raise SystemExit("Preserve previous acceptance; do not overwrite its runtime")
@@ -30,6 +36,7 @@ baseline = dict(
 store.set_setting("notification_mode", "spool")
 store.set_setting("telegram_enabled", False)
 store.set_setting("apprise_enabled", False)
+store.set_setting("scheduled_ai_analysis", False)
 store.set_setting(
     "model_block",
     dict(reason="Source-only controlled scheduler acceptance; no model requests authorized by this script."),

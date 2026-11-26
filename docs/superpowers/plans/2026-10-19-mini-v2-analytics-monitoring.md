@@ -1,6 +1,6 @@
 # Mini V2 analytics and monitoring implementation plan
 
-> **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
+> **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [x]`) syntax for tracking.
 
 **Goal:** Deliver eight unified skills, SQL-backed BI and independent scheduled reporting on the existing Mini PoC.
 
@@ -24,9 +24,11 @@
 - Scheduler restart/overlap and ambiguous delivery outcomes must not repeat sends.
 
 ## Tasks
-- [ ] 1. Add analytics schema/views, QuerySpec, safe compiler and failing/green SQL regressions.
-- [ ] 2. Add registry, eight domain packages and actual executable/schema/permission tests; wire native tools with compatibility retained.
-- [ ] 3. Add local ECharts/HTMX BI UI, requested APIs, global filters, evidence drill-down and source-context Ask links; verify browser.
-- [ ] 4. Add independent APScheduler worker with persistent slots and actual timed execution/restart evidence.
-- [ ] 5. Recheck real sources/provider, obtain lawful eligible evidence, verify real agent/tool and report/PDF/loopback flows; preserve blockers.
-- [ ] 6. Run full suite/lint/dependency checks, refresh runbook/acceptance matrix and five-slide business deck from real screenshots.
+- [x] 1. Add analytics schema/views, QuerySpec, safe compiler and failing/green SQL regressions.
+- [x] 2. Add registry, eight domain packages and actual executable/schema/permission tests; wire native tools with compatibility retained.
+- [x] 3. Add local ECharts/HTMX BI UI, requested APIs, global filters, evidence drill-down and source-context Ask links; verify browser.
+- [x] 4. Add independent APScheduler worker with persistent slots and actual timed execution/restart evidence.
+- [x] 5. Recheck real sources/provider, obtain lawful eligible evidence, verify real agent/tool and report/PDF/loopback flows; preserve blockers.
+- [x] 6. Run full suite/lint/dependency checks, refresh runbook/acceptance matrix and five-slide business deck from real screenshots.
+
+Execution evidence: docs/MINI_V2_ACCEPTANCE.md. Business result PARTIAL; implementation checkboxes do not approve missing market data. Real native DeepSeek, browser GPT, APScheduler date-trigger and local SMTP receipts retained. Final fresh review findings repaired and verified.

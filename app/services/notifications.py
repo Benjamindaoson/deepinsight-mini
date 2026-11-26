@@ -57,6 +57,10 @@ def dispatch(store, report_id, *, test=False, isolated_smtp=False):
     mode = store.setting("notification_mode", "disabled")
     if mode == "disabled" and not isolated_smtp:
         return [{"channel": "external", "status": "DISABLED"}]
+    from app.skills.report import evidence_warning
+
+    if evidence_warning(store, json.loads(report["data"])):
+        return [{"channel": "external", "status": "WITHHELD_EVIDENCE_CHANGED"}]
     channels = []
     if mode == "spool" or isolated_smtp:
         channels.append(("smtp_test" if isolated_smtp else "spool", "capture@localhost"))

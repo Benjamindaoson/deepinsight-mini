@@ -1,0 +1,18 @@
+{
+  "project_id": "7d5ba219-cc57-440f-a974-e884ab4c7179",
+  "environment_id": "6436b265-5c84-4e96-a08a-fe58da1bb1d5",
+  "service_id": "61a6dacb-9f2c-47ce-8752-3e3b0e89de8e",
+  "volume_id": "d0e4018a-307d-4934-bb77-3c78ef783917",
+  "mount_path": "/persist",
+  "domain_id": "b26a62a6-53f1-4bec-83f9-92f09a3a20e7",
+  "host": "deepinsight-mini-web-production.up.railway.app",
+  "credential_fingerprints": {
+    "MINI_ADMIN_TOKEN": "20f8345790578da32b238b4b403c731d2cc3c90d079302ca69325bb71384dab9",
+    "MINI_VAULT_KEY": "d9efa43d1f07735efc7803a6d02d8921988dc29c88d65bf7ff4aba51ccbce92f"
+  },
+  "lite": {
+    "url": "https://lite-frontend-production.up.railway.app/",
+    "username": "reviewer",
+    "password_fingerprint": "3f98ef93da302f33803358a2a618800ad6c2496a783d02fe1f70ff84255e6d7f"
+  }
+}

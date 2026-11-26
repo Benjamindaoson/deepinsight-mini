@@ -1,0 +1,7 @@
+- [x] Identify Mini source, inspect runtime and back up working source plus consistent SQLite.
+- [x] Authenticate official Railway CLI with the user's existing account.
+- [x] Implement/test Linux vault, secure workspace bootstrap and persistent supervisor.
+- [x] Prepare and secret-scan curated source archive and public seed.
+- [x] Create dedicated project/service/volume, configure secure variables and deploy.
+- [x] Generate public domain; run real browser/API/model/monitor/report/fault checks.
+- [x] Restart, verify persistence and measure memory/volume/plan; freeze release receipt.

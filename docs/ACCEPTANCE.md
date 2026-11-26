@@ -1,3 +1,5 @@
+> Historical initial acceptance below. Current 19 October Mini V2 evidence and statuses: [MINI_V2_ACCEPTANCE.md](MINI_V2_ACCEPTANCE.md). The initial HTTP402 block was superseded by separately recorded successful real calls; old failures remain unchanged.
+
 # DeepInsight Mini acceptance record
 
 Client date: **19 October 2026**. Timestamps in stored receipts and SQLite are observed UTC; London schedules use Europe/London. This record distinguishes working local software from blocked live AI and unverified business claims.

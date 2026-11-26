@@ -120,3 +120,7 @@ Open `/settings#api-connection` from the bottom-left gear or the chat model menu
 A browser identity is retained in an HttpOnly signed cookie, independent of the12h authenticated session. Clearing cookies requires re-entering personal credentials; another browser does not inherit them. Uploaded files are private owner-bound server data. They are untrusted input and cannot approve market facts. Do not share private upload storage as a public static folder.
 
 Scheduled AI uses the selected workspace profile and daily budget, not an arbitrary visitor personal key. Default London times remain08:00/18:00. The Windows task is independent of the web process. External notifications stay off until a real recipient, transport and explicit sending opt-in/test exist. Inspect saved HTML/email reports and source health before enabling delivery.
+
+## Mini V2 independent worker and current acceptance
+
+Use deployment/windows/Start-Monitor-Worker.ps1 or python -m app.monitoring.scheduler only when intentionally choosing APScheduler instead of the existing OS task. Both share persisted date/type slots; do not launch competing scheduler authorities. A controlled single DateTrigger is available with --acceptance-delay 3 against a separate MINI_DATA_DIR. Current receipts, restore boundaries and live URLs: docs/MINI_V2_ACCEPTANCE.md. Read docs/MINI_V2_CONTRACTS.md before enabling external notifications. Changed originals withhold delivery; pending review is never promoted automatically.

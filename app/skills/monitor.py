@@ -4,7 +4,6 @@ import re
 from contextlib import contextmanager
 
 from app.database import now, uid
-from app.skills.compare import compare
 from app.skills.market_data import extract_observations
 from app.skills.source_reader import digest, normalize, read_source, registry
 
@@ -105,26 +104,40 @@ def save_document(store, doc, source):
 
 
 def create_metric_signals(store, run_id):
-    rows = store.query("""SELECT o.*,d.source_id FROM observations o JOIN documents d ON d.id=o.document_id
-        JOIN sources s ON s.id=d.source_id WHERE o.review_status='APPROVED'
-        AND d.status='SOURCE_VERIFIED' AND s.status='HEALTHY' ORDER BY o.period""")
+    from app.analytics.publication import approved_observations, verified_metric_signals
+
+    rows = approved_observations(store)
+    verified_metric_signals(store, rows)
     count = 0
-    previous = {}
     for obs in rows:
-        key = tuple(obs[k] for k in ("metric", "geography", "unit", "definition", "publisher"))
-        old = previous.get(key)
-        previous[key] = obs
-        if not old:
+        if obs["comparison_status"] != "COMPARABLE" or obs["absolute_change"] == 0:
             continue
-        result = compare(old, obs)
-        if result["status"] != "COMPARABLE" or result["delta"] == 0:
-            continue
+        result = dict(
+            status="COMPARABLE",
+            delta=obs["absolute_change"],
+            delta_unit=obs["change_unit"],
+            relative_percent=obs["relative_change_pct"],
+            from_period=obs["previous_period"],
+            to_period=obs["period"],
+        )
         threshold = store.setting("vacancy_threshold_pp", 0.2) if obs["unit"] == "percent" else None
         high = abs(result["delta"]) >= threshold if threshold else abs(result["relative_percent"] or 0) >= 5
-        count += store.execute("""INSERT OR IGNORE INTO signals VALUES (?,?,?,?,?,?,?,?,?,?,?)""",
-            (uid(), run_id, obs["document_id"], obs["id"], old["id"], "METRIC_CHANGE",
-             "HIGH" if high else "MEDIUM", f"{obs['geography']} {obs['metric']}: {result['delta']:+g} {result['delta_unit']}",
-             json.dumps(result), "ACTIVE", now()))
+        count += store.execute(
+            """INSERT OR IGNORE INTO signals VALUES (?,?,?,?,?,?,?,?,?,?,?)""",
+            (
+                uid(),
+                run_id,
+                obs["document_id"],
+                obs["id"],
+                obs["previous_observation_id"],
+                "METRIC_CHANGE",
+                "HIGH" if high else "MEDIUM",
+                f"{obs['geography']} {obs['metric']}: {result['delta']:+g} {result['delta_unit']}",
+                json.dumps(result),
+                "ACTIVE",
+                now(),
+            ),
+        )
     return count
 
 

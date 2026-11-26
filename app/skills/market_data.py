@@ -23,13 +23,13 @@ def extract_observations(document, source):
         return []
     text = document["text"]
     rules = [
-        ("prime_rent", "City", "2026Q2", "GBP/sq ft/year", "Savills City prime achieved rent",
+        ("prime_rent", "City", "2026Q2", "GBP/sq ft", "Savills City prime achieved rent",
          r"the City prime rent stood at £([\d,.]+) per sq ft"),
-        ("prime_rent", "West End", "2026H1", "GBP/sq ft/year", "Savills West End average prime achieved rent",
+        ("prime_rent", "West End", "2026H1", "GBP/sq ft", "Savills West End average prime achieved rent",
          r"The West End average prime rent at £([\d,.]+) per sq ft"),
-        ("grade_a_rent", "City", "2026H1", "GBP/sq ft/year", "Savills City average Grade A achieved rent",
+        ("grade_a_rent", "City", "2026H1", "GBP/sq ft", "Savills City average Grade A achieved rent",
          r"the City average Grade A rent reaching £([\d,.]+) per sq ft"),
-        ("grade_a_rent", "West End", "2026H1", "GBP/sq ft/year", "Savills West End average Grade A achieved rent",
+        ("grade_a_rent", "West End", "2026H1", "GBP/sq ft", "Savills West End average Grade A achieved rent",
          r"In the West End, the average Grade A rent stood at £([\d,.]+) per sq ft"),
         ("vacancy_rate", "City", "2026Q2", "percent", "Savills overall City vacancy",
          r"The City vacancy rate remained unchanged at ([\d.]+)%"),
